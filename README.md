@@ -199,7 +199,7 @@ your voice sample ─► ffmpeg clean-up ─────────────
 
 **Copyright © 2026 Srinivasa Pusuluri.**
 
-- **This project's own source code** (`*.py`, `run.sh`, docs) is released under the **[MIT License](LICENSE)**.
+- **This project's own source code** (`*.py`, `run.sh`, docs) is released under the **[MIT License](LICENSE)**. Third-party notices are in [NOTICE](NOTICE).
 - **Third-party models and libraries keep their own licences.** Using this app does **not** change them:
 
 | Component | Licence | What it means for you |
