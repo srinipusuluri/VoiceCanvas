@@ -1,0 +1,35 @@
+# Virtual environments
+.venv/
+.venv-*/
+venv/
+
+# Generated media (videos, audio, sessions, music cache)
+outputs/
+music/
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.webm
+*.aiff
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets / local config
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+secrets*
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp

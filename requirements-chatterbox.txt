@@ -1,0 +1,3 @@
+# Optional MIT-licensed engine (Resemble AI Chatterbox). Lives in its own venv (.venv-chatterbox)
+# because it pins torch 2.6 / transformers 5.2, which clash with XTTS's requirements.
+chatterbox-tts==0.1.7

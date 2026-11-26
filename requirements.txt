@@ -1,0 +1,11 @@
+# Tested together on macOS arm64, Python 3.11 (2026-11-26).
+# torch is pinned to match the newest torchaudio (2.11); transformers >5.2 breaks XTTS generation.
+torch==2.11.*
+torchaudio==2.11.*
+coqui-tts[codec]==0.28.0
+transformers==5.2.*
+six
+gradio>=6,<7
+soundfile>=0.12
+pillow>=10
+pillow-heif>=0.18
