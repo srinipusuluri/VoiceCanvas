@@ -217,3 +217,9 @@ Don't use the app to impersonate or deceive anyone.
 ---
 
 <p align="center">Prepared by <a href="https://www.linkedin.com/in/pusulurisrinivasa/">linkedin.com/in/pusulurisrinivasa</a></p>
+
+---
+
+## 📬 Connect with me
+
+Suggestions, questions or job opportunities? Reach me on LinkedIn: **[Srinivasa Pusuluri](https://www.linkedin.com/in/pusulurisrinivasa/)**
