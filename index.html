@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>🎬 VoiceCanvas: Images + Your Voice → Narrated MP4</title>
+<meta name="description" content="Turn a set of images (for example lesson slides) into a narrated MP4 video. The narration can be your own cloned voice, or your real voice recorded while the slides play. You can add gentle background">
+<meta property="og:title" content="🎬 VoiceCanvas: Images + Your Voice → Narrated MP4">
+<meta property="og:description" content="Turn a set of images (for example lesson slides) into a narrated MP4 video. The narration can be your own cloned voice, or your real voice recorded while the slides play. You can add gentle background">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#14172b;--mut:#5b6178;--line:#e3e6f0;--acc:#4f46e5;--acc2:#06b6d4;--code:#f0f2fa}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1020;--card:#161a30;--ink:#eef0ff;--mut:#9aa1c4;--line:#262c4d;--acc:#818cf8;--acc2:#22d3ee;--code:#1e2442}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.top{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;padding:18px 20px}
+.top .in{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:600}
+.btn{background:rgba(255,255,255,.2);padding:8px 14px;border-radius:10px}
+main{max-width:980px;margin:24px auto 60px;padding:0 16px}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px clamp(18px,4vw,44px);overflow-wrap:anywhere}
+.note{font-size:14px;color:var(--mut);margin:0 0 18px;padding:10px 14px;border:1px dashed var(--line);border-radius:10px}
+h1,h2,h3{line-height:1.25}h1{font-size:clamp(26px,4vw,38px);margin-top:0}h2{margin-top:2em;padding-bottom:.3em;border-bottom:1px solid var(--line)}
+a{color:var(--acc)}img{max-width:100%;height:auto;border-radius:8px}
+table{border-collapse:collapse;display:block;overflow-x:auto;max-width:100%}th,td{border:1px solid var(--line);padding:7px 12px;text-align:left;vertical-align:top}th{background:var(--code)}
+code{background:var(--code);padding:.12em .4em;border-radius:6px;font-size:.92em}
+pre{background:var(--code);padding:14px 16px;border-radius:12px;overflow-x:auto;line-height:1.45}pre code{background:none;padding:0}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--acc);color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:0 20px 40px}footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><a href="https://srinipusuluri.github.io/srini-ai-repo/">← All Srini's AI repositories</a><a class="btn" href="https://github.com/srinipusuluri/VoiceCanvas" target="_blank" rel="noopener">View on GitHub ↗</a></div></div>
+<main>
+<article>
+<p class="note">This page is the project overview, generated from the repository README. Source code and full details are in the <a href="https://github.com/srinipusuluri/VoiceCanvas" target="_blank" rel="noopener">GitHub repo</a>.</p>
+<h1 id="voicecanvas-images-your-voice-narrated-mp4">🎬 VoiceCanvas: Images + Your Voice → Narrated MP4</h1>
+<p>Turn a set of images (for example lesson slides) into a narrated MP4 video. The narration can be
+<strong>your own cloned voice</strong>, or <strong>your real voice recorded while the slides play</strong>. You can add gentle background
+music and a spoken closing line. Everything runs <strong>locally on your computer</strong> with open-source tools,
+so there are no API keys, no per-use costs and no uploads.</p>
+<p><img alt="VoiceCanvas header" src="docs/images/01_header.png" /></p>
+<blockquote>
+<p>Prepared by <a href="https://www.linkedin.com/in/pusulurisrinivasa/">linkedin.com/in/pusulurisrinivasa</a> ·
+© 2026 Srinivasa Pusuluri · <a href="#️-license--copyright">License</a></p>
+</blockquote>
+<hr />
+<h2 id="features-at-a-glance">✨ Features at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🖼️ <strong>Images → slides</strong></td>
+<td>JPG, PNG, WebP or HEIC files, in upload order (drag to reorder), automatically fitted to 1080p or 720p</td>
+</tr>
+<tr>
+<td>🗣️ <strong>Voice cloning</strong></td>
+<td>Each narration line is spoken in your voice, cloned from a 6–30 s sample</td>
+</tr>
+<tr>
+<td>🧠 <strong>Choice of engines</strong></td>
+<td>XTTS-v2, Chatterbox, Chatterbox-Turbo or Chatterbox Multilingual, each labelled with its licence</td>
+</tr>
+<tr>
+<td>🎛️ <strong>Voice lab</strong></td>
+<td>Presets, sampling settings, speed, seed, voice "polish" (smoothing), noise clean-up, instant <strong>Test voice</strong></td>
+</tr>
+<tr>
+<td>⏸️ <strong>Pause after each line</strong></td>
+<td>Holds each image for extra seconds after its line is spoken</td>
+</tr>
+<tr>
+<td>👋 <strong>Closing statement</strong></td>
+<td>"Thank you for watching…" in the same voice, on a generated end card or your last image</td>
+</tr>
+<tr>
+<td>🎶 <strong>Background music</strong></td>
+<td>Rain, ocean, forest, ambient pad or music box, generated locally and royalty-free, and lowered automatically while you speak</td>
+</tr>
+<tr>
+<td>🎤 <strong>Record my own voice</strong></td>
+<td>Plays a silent video with teleprompter captions while recording your mic, then lines your recording up with the video exactly</td>
+</tr>
+<tr>
+<td>⬇️ <strong>Download</strong></td>
+<td>Preview the H.264/AAC MP4 in the browser and download it</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="quick-start">🚀 Quick start</h2>
+<pre><code class="language-bash">git clone https://github.com/srinipusuluri/VoiceCanvas.git
+cd VoiceCanvas
+./run.sh                      # XTTS-v2 engine
+./run.sh --with-chatterbox    # also installs the MIT-licensed Chatterbox engines (one time)
+</code></pre>
+<p><code>run.sh</code> creates a Python 3.11 virtual environment, installs the requirements and opens the app in your browser
+(http://127.0.0.1:7860, or the next free port).</p>
+<p><strong>Requirements:</strong> macOS (Apple Silicon tested) or Linux, <code>python3.11</code> and <code>ffmpeg</code>:</p>
+<pre><code class="language-bash">brew install python@3.11 ffmpeg
+</code></pre>
+<p>The first run downloads the voice model (XTTS-v2 is about 1.8 GB). After that the app works offline.</p>
+<hr />
+<h2 id="how-each-feature-works">📖 How each feature works</h2>
+<h3 id="1-add-your-images">1. Add your images</h3>
+<p><img alt="Add images" src="docs/images/02_images.png" /></p>
+<ul>
+<li>Drop images in. <strong>Slides follow the order you add them.</strong> Drag rows in the file list to reorder them,
+  or tick <em>Sort by filename</em> (natural sort, so <code>photo 2</code> comes before <code>photo 10</code>).</li>
+<li>The gallery shows the <strong>final slide order</strong>: line 1 of the narration goes with image 1, and so on.</li>
+<li>Photos are rotated using their EXIF data, scaled down and letterboxed to 16:9. Full-resolution phone photos and HEIC files are fine.</li>
+</ul>
+<h3 id="2-your-voice-sample">2. Your voice sample</h3>
+<p><img alt="Voice sample" src="docs/images/08_voice_sample.png" /></p>
+<p>Record with the microphone or upload <strong>6–30 seconds of clear speech</strong> (any format: m4a, mp3, wav, webm…).
+Silence at the start is trimmed, and the sample is filtered and loudness-normalised before cloning.
+Chatterbox-Turbo needs a sample longer than 5 seconds.</p>
+<h3 id="3-write-the-narration-and-set-the-pause">3. Write the narration and set the pause</h3>
+<p><img alt="Narration and pause" src="docs/images/03_narration.png" /></p>
+<ul>
+<li><strong>One line per image.</strong> A blank line makes a silent slide; its length is set in ⚙️ Video settings.</li>
+<li>The badge turns green when the number of images and lines match.</li>
+<li><strong>⏸️ Pause after each line</strong> keeps the image on screen for that many extra seconds after the line is spoken.</li>
+<li>Long lines are split at sentence boundaries automatically, so no text is cut off.</li>
+</ul>
+<h3 id="4-closing-statement-optional">4. Closing statement (optional)</h3>
+<p><img alt="Closing statement" src="docs/images/04_closing.png" /></p>
+<p>This adds a sign-off such as <em>"Thank you for watching, and see you in the next video!"</em>, spoken in the <strong>same
+cloned voice with the same settings</strong>. You can show it on a generated end card or keep your last image on screen:</p>
+<p><img alt="Generated end card" src="docs/images/13_end_card.jpg" /></p>
+<h3 id="5-background-music">5. Background music</h3>
+<p><img alt="Background music" src="docs/images/05_music.png" /></p>
+<p>There are five calm tracks suited to learning: 🌧️ Gentle rain, 🌊 Ocean waves, 🌲 Forest stream &amp; birds,
+🎹 Calm ambient pad and 🎵 Soft music box. They are <strong>synthesised in code</strong> (<code>music.py</code>) the first time the app runs,
+so there is nothing to download and no copyright to worry about.</p>
+<ul>
+<li><strong>Preview</strong> a track before choosing it, and set its <strong>volume</strong>.</li>
+<li><strong>Lower music while I speak</strong> dips the music under your narration automatically (sidechain ducking).</li>
+<li>The music fades in and out and loops smoothly for any video length.</li>
+</ul>
+<h3 id="6-voice-lab-choose-an-engine-and-try-variations">6. 🎛️ Voice lab: choose an engine and try variations</h3>
+<table>
+<thead>
+<tr>
+<th>XTTS-v2 settings</th>
+<th>Chatterbox settings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Voice lab XTTS" src="docs/images/06_voice_lab_xtts.png" /></td>
+<td><img alt="Voice lab Chatterbox" src="docs/images/07_voice_lab_chatterbox.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Voice-cloning engines</strong> (rights shown in brackets in the app):</p>
+<table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Rights / licence</th>
+<th>Languages</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>XTTS-v2</strong> (Coqui)</td>
+<td>Coqui Public Model License: <strong>personal / non-commercial use only</strong></td>
+<td>14</td>
+<td>Best multilingual cloning; fast (about 2 s per sentence)</td>
+</tr>
+<tr>
+<td><strong>Chatterbox</strong> (Resemble AI)</td>
+<td><strong>MIT</strong>: free for any use, <strong>commercial use allowed</strong></td>
+<td>English</td>
+<td>Very natural; emotion "exaggeration" control</td>
+</tr>
+<tr>
+<td><strong>Chatterbox-Turbo</strong></td>
+<td><strong>MIT</strong>: free, commercial use allowed</td>
+<td>English</td>
+<td>Smallest and fastest Chatterbox model</td>
+</tr>
+<tr>
+<td><strong>Chatterbox Multilingual</strong></td>
+<td><strong>MIT</strong>: free, commercial use allowed</td>
+<td>23</td>
+<td>Includes Hindi, Arabic, Chinese and Japanese</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Settings:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presets</td>
+<td>Balanced, 🎓 Slow &amp; clear (teaching), 🧊 Stable, 🎭 Expressive, ⚡ Brisk</td>
+</tr>
+<tr>
+<td>🌡️ Temperature</td>
+<td>Low is calm and consistent; high is expressive and varied</td>
+</tr>
+<tr>
+<td>🐢⚡ Speed</td>
+<td>Speaking rate (Chatterbox output is time-stretched without changing pitch)</td>
+</tr>
+<tr>
+<td>🎯 Top-p / 🔢 Top-k (XTTS)</td>
+<td>Lower values give safer, more stable pronunciation</td>
+</tr>
+<tr>
+<td>🔁 Repetition penalty (XTTS)</td>
+<td>Higher values mean fewer stutters and repeated sounds</td>
+</tr>
+<tr>
+<td>🧬 Sample seconds (XTTS)</td>
+<td>How much of your recording shapes the voice style</td>
+</tr>
+<tr>
+<td>🎭 Exaggeration (Chatterbox)</td>
+<td>Emotion intensity</td>
+</tr>
+<tr>
+<td>🧭 CFG / pace (Chatterbox)</td>
+<td>Lower is slower and more deliberate; around 0.3 suits teaching</td>
+</tr>
+<tr>
+<td>🎲 Seed</td>
+<td>The same seed and settings give the same take; -1 picks a random seed</td>
+</tr>
+<tr>
+<td>✨ Voice polish</td>
+<td>Smoothing after generation: Natural, Smooth, Warm, Clear or Studio (EQ, de-esser, compressor, loudness levelling)</td>
+</tr>
+<tr>
+<td>🧹 Clean background noise</td>
+<td>FFT noise reduction on your sample before cloning</td>
+</tr>
+</tbody>
+</table>
+<p>Press <strong>🎧 Test voice</strong> to hear one sentence with the current settings in a few seconds, then make the full video.
+The finished-video card lists the engine, polish and seed, so you can repeat a take you liked.</p>
+<h3 id="7-create-watch-and-download">7. Create, watch and download</h3>
+<p><img alt="Your images and narration" src="docs/images/11_your_images_and_narration.png" /></p>
+<p><img alt="Your result" src="docs/images/12_your_result.png" /></p>
+<p>Click <strong>✨ Create my video</strong>. Progress is shown for each slide, and the summary card lists the slide count, length,
+size, music and voice settings. Preview the video in the page, or use <strong>⬇️ Download MP4</strong>.
+Videos are also saved in <code>outputs/</code>, which keeps the 20 newest.</p>
+<h3 id="8-record-my-own-voice-no-ai-voice">8. 🎤 Record my own voice (no AI voice)</h3>
+<p><img alt="Record my own voice" src="docs/images/09_record_tab.png" /></p>
+<ol>
+<li><strong>🎞️ Make silent video</strong> builds your slides with each line shown as a <strong>teleprompter caption</strong>, plus a
+   "Next:" hint and a slide counter. A slide stays up long enough to read its line, plus your pause setting.</li>
+</ol>
+<p><img alt="Teleprompter frame" src="docs/images/14_teleprompter_frame.jpg" /></p>
+<ol start="2">
+<li><strong>🔴 Record over video</strong> starts a 3-2-1 countdown. The video then plays and your microphone records from the same
+   moment. The app measures the small start-up delay in the browser and trims it, so your voice lines up exactly.
+   When the video ends, recording continues for 5 more seconds so a last sentence isn't clipped; press <strong>Stop</strong> any time.
+   You can also upload a narration you recorded elsewhere. Whichever take is newest, recording or upload, is used.</li>
+<li><strong>🎬 Combine &amp; create final MP4</strong> puts <strong>your whole recording</strong> on the caption-free video:
+   - If you talk past the end, the last slide is held so nothing is cut.
+   - <em>Light clean-up</em> is optional. With it off, your original audio is used untouched.
+   - Background music is optional, and a <strong>sync nudge</strong> (±500 ms) is available for fine-tuning.</li>
+</ol>
+<hr />
+<h2 id="how-it-works">🧩 How it works</h2>
+<pre><code>images ──► Pillow (EXIF rotate, fit, letterbox) ──┐
+narration ─► TTS engine (XTTS-v2 / Chatterbox) ───┼─► ffmpeg: one clip per slide ─► concat ─► + music (ducked) ─► MP4
+your voice sample ─► ffmpeg clean-up ─────────────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>app.py</code></td>
+<td>Gradio UI and pipelines (AI voice and record mode)</td>
+</tr>
+<tr>
+<td><code>tts_engine.py</code></td>
+<td>XTTS-v2 engine, presets, text chunking, engine switching, Chatterbox client</td>
+</tr>
+<tr>
+<td><code>chatterbox_worker.py</code></td>
+<td>Chatterbox runs in its own environment (<code>.venv-chatterbox</code>) because it needs different torch and transformers versions</td>
+</tr>
+<tr>
+<td><code>video.py</code></td>
+<td>ffmpeg and Pillow helpers: clips, concat, music ducking, voice polish, end card</td>
+</tr>
+<tr>
+<td><code>music.py</code></td>
+<td>Procedural background music (numpy/scipy), seamless loops</td>
+</tr>
+<tr>
+<td><code>recorder.py</code></td>
+<td>Record mode: teleprompter, silent video, in-browser recorder (JavaScript), lining up and combining</td>
+</tr>
+<tr>
+<td><code>run.sh</code></td>
+<td>Creates or updates the virtual environments and launches the app</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Options:</strong> <code>XTTS_DEVICE=mps</code> tries the Apple GPU for XTTS (experimental). <code>CHATTERBOX_DEVICE=mps</code> does the same for Chatterbox.</p>
+<p><strong>Tested versions</strong> (macOS arm64, Python 3.11):</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Version</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>torch / torchaudio</td>
+<td>2.11</td>
+<td></td>
+</tr>
+<tr>
+<td>coqui-tts</td>
+<td>0.28</td>
+<td></td>
+</tr>
+<tr>
+<td>transformers</td>
+<td>5.2</td>
+<td>Newer versions break XTTS generation</td>
+</tr>
+<tr>
+<td>gradio</td>
+<td>6.x</td>
+<td></td>
+</tr>
+<tr>
+<td>chatterbox-tts</td>
+<td>0.1.7</td>
+<td>Installed in its own environment</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="license-copyright">⚖️ License &amp; copyright</h2>
+<p><strong>Copyright © 2026 Srinivasa Pusuluri.</strong></p>
+<ul>
+<li><strong>This project's own source code</strong> (<code>*.py</code>, <code>run.sh</code>, docs) is released under the <strong><a href="LICENSE">MIT License</a></strong>. Third-party notices are in <a href="NOTICE">NOTICE</a>.</li>
+<li><strong>Third-party models and libraries keep their own licences.</strong> Using this app does <strong>not</strong> change them:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Licence</th>
+<th>What it means for you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coqui <strong>XTTS-v2</strong> model weights</td>
+<td><a href="https://coqui.ai/cpml">Coqui Public Model License</a></td>
+<td><strong>Non-commercial use only.</strong> Running the app with XTTS-v2 accepts the CPML (<code>COQUI_TOS_AGREED=1</code> is set for you)</td>
+</tr>
+<tr>
+<td><code>coqui-tts</code> library</td>
+<td>MPL-2.0</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Chatterbox</strong> models and library (Resemble AI)</td>
+<td>MIT</td>
+<td>Commercial use allowed. Output carries an inaudible Perth watermark</td>
+</tr>
+<tr>
+<td>Gradio, PyTorch, Pillow, NumPy, SciPy</td>
+<td>Apache-2.0 / BSD / HPND</td>
+<td>Permissive</td>
+</tr>
+<tr>
+<td>FFmpeg</td>
+<td>LGPL/GPL (installed separately)</td>
+<td></td>
+</tr>
+<tr>
+<td>Background music</td>
+<td>Generated by this project's code</td>
+<td>Covered by this project's MIT licence; no third-party audio</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Use voice cloning responsibly.</strong> Only clone voices you own or have explicit permission to use.
+Don't use the app to impersonate or deceive anyone.</p>
+<hr />
+<p align="center">Prepared by <a href="https://www.linkedin.com/in/pusulurisrinivasa/">linkedin.com/in/pusulurisrinivasa</a></p>
+
+<hr />
+<h2 id="connect-with-me">📬 Connect with me</h2>
+<p>Suggestions, questions or job opportunities? Reach me on LinkedIn: <strong><a href="https://www.linkedin.com/in/pusulurisrinivasa/">Srinivasa Pusuluri</a></strong></p>
+</article>
+</main>
+<footer>By <a href="https://github.com/srinipusuluri">Srini Pusuluri</a> · <a href="https://www.linkedin.com/in/pusulurisrinivasa">LinkedIn</a></footer>
+</body>
+</html>
